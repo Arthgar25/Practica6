@@ -21,7 +21,6 @@ public class Controller {
     private final MainView view;
     private final SortingView sortingView;
     private final ChartsView chartsView;
-
     private BenchmarkResult lastResult;
 
     public Controller(MainModel model, MainView view) {

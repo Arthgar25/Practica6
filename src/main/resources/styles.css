@@ -309,3 +309,32 @@
 .benchmark-chart .chart-bar:hover {
     -fx-bar-fill: #3c3c3c;
 }
+
+/* Botón pequeño en encabezado de columna */
+.column-action-btn {
+    -fx-background-color: #3c3c3c;
+    -fx-text-fill: #e6e6e6;
+    -fx-cursor: hand;
+    -fx-background-radius: 3px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1px 5px;
+    -fx-min-height: 18px;
+    -fx-pref-height: 18px;
+    -fx-max-height: 18px;
+    -fx-border-color: #525252;
+    -fx-border-radius: 3px;
+    -fx-border-width: 1px;
+}
+
+.column-action-btn:hover {
+    -fx-background-color: #4a4a4a;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #737373;
+}
+
+.column-action-btn:pressed {
+    -fx-background-color: #e6e6e6;
+    -fx-text-fill: #252526;
+    -fx-border-color: #cccccc;
+}

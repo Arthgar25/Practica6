@@ -5,17 +5,26 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Tooltip;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class SortingView extends VBox {
 
+    @FunctionalInterface
+    public interface OnColumnActionListener {
+        void onColumnAction(int columnIndex, String originalHeader);
+    }
+
     private final TableView<ObservableList<String>> tabla;
     private final ObservableList<ObservableList<String>> filas;
+    private OnColumnActionListener columnActionListener;
 
     public SortingView() {
         this.setPadding(new Insets(10));
@@ -28,6 +37,10 @@ public class SortingView extends VBox {
         VBox.setVgrow(this.tabla, Priority.ALWAYS);
 
         this.getChildren().add(this.tabla);
+    }
+
+    public void setOnColumnActionListener(OnColumnActionListener listener) {
+        this.columnActionListener = listener;
     }
 
     /**
@@ -46,11 +59,25 @@ public class SortingView extends VBox {
 
             Label headerLabel = new Label(tituloLimpio);
             headerLabel.setTooltip(new Tooltip("Columna original: " + original));
-            columna.setGraphic(headerLabel);
 
-            double anchoEstimado = Math.max(95.0, tituloLimpio.length() * 9.0 + 28.0);
+            Button btnAccion = new Button("+");
+            btnAccion.setTooltip(new Tooltip("Acción en " + tituloLimpio));
+            btnAccion.setFocusTraversable(false);
+            btnAccion.getStyleClass().add("column-action-btn");
+            btnAccion.setOnAction(event -> {
+                event.consume();
+                if (columnActionListener != null) {
+                    columnActionListener.onColumnAction(indiceColumna, original);
+                }
+            });
+
+            HBox headerBox = new HBox(4, headerLabel, btnAccion);
+            headerBox.setAlignment(Pos.CENTER);
+            columna.setGraphic(headerBox);
+
+            double anchoEstimado = Math.max(110.0, tituloLimpio.length() * 9.0 + 44.0);
             columna.setPrefWidth(anchoEstimado);
-            columna.setMinWidth(80.0);
+            columna.setMinWidth(95.0);
 
             columna.setCellValueFactory(cellData -> {
                 ObservableList<String> fila = cellData.getValue();
