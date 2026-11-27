@@ -7,6 +7,7 @@ public class MainView extends BorderPane {
 
     private final NavBar navBar;
     private final SideBar sideBar;
+    private final SortingView sortingView;
 
     public MainView() {
         this.getStyleClass().add("main-screen");
@@ -15,9 +16,11 @@ public class MainView extends BorderPane {
 
         this.navBar = new NavBar("Practica 6 - Ordenamientos");
         this.sideBar = new SideBar();
+        this.sortingView = new SortingView();
 
         this.setTop(this.navBar);
         this.setLeft(this.sideBar);
+        this.setCenter(this.sortingView);
     }
 
     private void applyStylesheet() {
@@ -33,5 +36,9 @@ public class MainView extends BorderPane {
 
     public SideBar getSideBar() {
         return sideBar;
+    }
+
+    public SortingView getSortingView() {
+        return sortingView;
     }
 }
