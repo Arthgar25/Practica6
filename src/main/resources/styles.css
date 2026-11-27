@@ -15,50 +15,12 @@
     -fx-border-width: 0 0 1 0;
 }
 
-.nav-bar.light-theme {
-    -fx-background-color: #f3f3f3;
-    -fx-border-color: #cccccc;
-}
-
 .nav-title {
     -fx-text-fill: #ffffff;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
-.nav-bar.light-theme .nav-title {
-    -fx-text-fill: #1e1e1e;
-}
-
-.nav-search {
-    -fx-background-color: #3c3c3c;
-    -fx-text-fill: #ffffff;
-    -fx-prompt-text-fill: #888888;
-    -fx-background-radius: 4px;
-}
-
-/* Barra lateral (SideBar) */
-.side-bar {
-    -fx-background-color: #252526;
-    -fx-padding: 10px 20px;
-    -fx-border-color: #333333;
-    -fx-border-width: 0 1 0 0;
-}
-
-/* Botones base QuickButton */
-.quick-button {
-    -fx-background-color: #333333;
-    -fx-text-fill: #e6e6e6;
-    -fx-cursor: hand;
-    -fx-background-radius: 4px;
-}
-
-.quick-button:hover {
-    -fx-background-color: #4a4a4a;
-    -fx-text-fill: #ffffff;
-}
-
-/* Botón de acción agregado en NavBar */
 .nav-action-button {
     -fx-background-color: #525252;
     -fx-text-fill: #ffffff;
@@ -74,7 +36,8 @@
     -fx-background-color: #6b6b6b;
     -fx-border-color: #969696;
 }
-/* Botones toggle: Dirigido (:selected) y No Dirigido con colores exactos invertidos */
+
+/* Botón de acción principal / toggle */
 .boton-toggle {
     -fx-background-color: #e6e6e6;
     -fx-text-fill: #333333;
@@ -104,43 +67,28 @@
     -fx-border-color: #666666;
 }
 
-/* ComboBox de selección CSV */
-.combo-csv {
-    -fx-background-color: #333333;
-    -fx-border-color: #525252;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-cursor: hand;
+/* Barra lateral (SideBar) */
+.side-bar {
+    -fx-background-color: #252526;
+    -fx-padding: 0;
+    -fx-border-color: #333333;
+    -fx-border-width: 0 1 0 0;
 }
 
-.combo-csv:hover {
-    -fx-background-color: #454545;
-    -fx-border-color: #737373;
-}
-
-.combo-csv .list-cell {
-    -fx-background-color: #333333;
-    -fx-text-fill: #e6e6e6;
-}
-
-.combo-csv .list-cell:hover {
-    -fx-background-color: #4a4a4a;
-    -fx-text-fill: #ffffff;
-}
-
-.combo-csv .arrow-button {
-    -fx-background-color: transparent;
-}
-
-.combo-csv .arrow {
-    -fx-background-color: #cccccc;
-}
-
-/* Elementos de SideBar */
 .sidebar-section-title {
     -fx-text-fill: #e6e6e6;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
+}
+
+.sidebar-sublabel {
+    -fx-text-fill: #bdbdbd;
+    -fx-font-size: 11px;
+}
+
+.sidebar-feedback {
+    -fx-text-fill: #bdbdbd;
+    -fx-font-size: 11px;
 }
 
 .sidebar-input {
@@ -155,16 +103,6 @@
 
 .sidebar-input:focused {
     -fx-border-color: #969696;
-}
-
-.sidebar-feedback {
-    -fx-text-fill: #bdbdbd;
-    -fx-font-size: 11px;
-}
-
-.sidebar-sublabel {
-    -fx-text-fill: #bdbdbd;
-    -fx-font-size: 11px;
 }
 
 .sidebar-combo {
@@ -203,23 +141,22 @@
     -fx-font-size: 12px;
 }
 
-/* Barra lateral (SideBar) */
-.side-bar {
-    -fx-background-color: #252526;
-    -fx-padding: 0;
-    -fx-border-color: #333333;
-    -fx-border-width: 0 1 0 0;
+/* CheckBoxes en SideBar */
+.side-bar .check-box {
+    -fx-text-fill: #e6e6e6;
+    -fx-font-size: 12px;
 }
 
-.sidebar-scroll {
-    -fx-background-color: transparent;
-    -fx-background: #252526;
-    -fx-border-color: transparent;
+.side-bar .check-box .box {
+    -fx-background-color: #3c3c3c;
+    -fx-border-color: #666666;
+    -fx-border-radius: 3px;
 }
 
-.sidebar-scroll > .viewport {
-    -fx-background-color: #252526;
+.side-bar .check-box:selected .mark {
+    -fx-background-color: #ffffff;
 }
+
 /* ScrollPane y ScrollBar monocromáticos en SideBar */
 .sidebar-scroll {
     -fx-background-color: transparent;
@@ -257,7 +194,6 @@
     -fx-background-color: #7a7a7a;
 }
 
-/* Ocultar flechas superior e inferior para que se vea más limpio */
 .sidebar-scroll .scroll-bar:vertical .increment-button,
 .sidebar-scroll .scroll-bar:vertical .decrement-button {
     -fx-background-color: transparent;
@@ -274,120 +210,8 @@
 .sidebar-scroll .corner {
     -fx-background-color: #252526;
 }
-/* Vista central del grafo (GrafoView) con fondo gris claro */
-.grafo-view {
-    -fx-background-color: #d8d8d8;
-}
 
-.grafo-lienzo {
-    -fx-background-color: #d8d8d8;
-}
-
-.grafo-arista {
-    -fx-stroke: #4a4a4a;
-    -fx-stroke-width: 2px;
-}
-
-.grafo-flecha {
-    -fx-fill: #4a4a4a;
-}
-
-.grafo-peso {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-background-color: #252526;
-    -fx-background-radius: 4px;
-    -fx-border-color: #4a4a4a;
-    -fx-border-radius: 4px;
-    -fx-border-width: 1px;
-    -fx-padding: 1px 5px;
-}
-
-.grafo-nodo {
-    -fx-cursor: hand;
-}
-
-.grafo-nodo-circulo {
-    -fx-fill: #252526;
-    -fx-stroke: #4a4a4a;
-    -fx-stroke-width: 2px;
-}
-
-.grafo-nodo:hover .grafo-nodo-circulo {
-    -fx-fill: #333333;
-    -fx-stroke: #252526;
-}
-
-.grafo-nodo-etiqueta {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-}
-
-/* ScrollPane y ScrollBars en tono gris claro acorde al centro */
-.grafo-scroll {
-    -fx-background-color: transparent;
-    -fx-background: #d8d8d8;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
-}
-
-.grafo-scroll > .viewport {
-    -fx-background-color: #d8d8d8;
-}
-
-.grafo-scroll .scroll-bar:vertical,
-.grafo-scroll .scroll-bar:horizontal {
-    -fx-background-color: #d8d8d8;
-    -fx-padding: 2px;
-}
-
-.grafo-scroll .scroll-bar:vertical {
-    -fx-pref-width: 10px;
-}
-
-.grafo-scroll .scroll-bar:horizontal {
-    -fx-pref-height: 10px;
-}
-
-.grafo-scroll .scroll-bar .track {
-    -fx-background-color: #c8c8c8;
-    -fx-background-radius: 5px;
-    -fx-border-color: transparent;
-}
-
-.grafo-scroll .scroll-bar .thumb {
-    -fx-background-color: #8c8c8c;
-    -fx-background-radius: 5px;
-}
-
-.grafo-scroll .scroll-bar .thumb:hover {
-    -fx-background-color: #6b6b6b;
-}
-
-.grafo-scroll .scroll-bar .thumb:pressed {
-    -fx-background-color: #525252;
-}
-
-.grafo-scroll .scroll-bar .increment-button,
-.grafo-scroll .scroll-bar .decrement-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-    -fx-pref-width: 0;
-    -fx-pref-height: 0;
-}
-
-.grafo-scroll .scroll-bar .increment-arrow,
-.grafo-scroll .scroll-bar .decrement-arrow {
-    -fx-shape: "";
-    -fx-padding: 0;
-}
-
-.grafo-scroll .corner {
-    -fx-background-color: #d8d8d8;
-}
-/* Vista de análisis (gráfica de tiempos) */
+/* Vista central (CentroView: tabla CSV y gráfica de tiempos) */
 .analisis-view {
     -fx-padding: 15px;
     -fx-background-color: #ffffff;

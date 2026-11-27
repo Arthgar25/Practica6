@@ -7,14 +7,13 @@ public class MainView extends BorderPane {
 
     private final NavBar navBar;
     private final SideBar sideBar;
-    private boolean mostrandoAnalisis;
 
     public MainView() {
         this.getStyleClass().add("main-screen");
         this.setMaxWidth(Double.MAX_VALUE);
         applyStylesheet();
 
-        this.navBar = new NavBar("Practica 6");
+        this.navBar = new NavBar("Practica 6 - Ordenamientos");
         this.sideBar = new SideBar();
 
         this.setTop(this.navBar);
@@ -27,7 +26,6 @@ public class MainView extends BorderPane {
             this.getStylesheets().add(cssUrl.toExternalForm());
         }
     }
-
 
     public NavBar getNavBar() {
         return navBar;
