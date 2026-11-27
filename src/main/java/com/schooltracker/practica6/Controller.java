@@ -1,25 +1,34 @@
 package com.schooltracker.practica6;
 
-import com.schooltracker.practica6.Model.Song;
+import com.schooltracker.practica6.Model.BenchmarkResult;
 import com.schooltracker.practica6.Model.MainModel;
+import com.schooltracker.practica6.Model.Song;
+import com.schooltracker.practica6.View.ChartsView;
 import com.schooltracker.practica6.View.MainView;
+import com.schooltracker.practica6.View.NavBar;
 import com.schooltracker.practica6.View.SideBar;
 import com.schooltracker.practica6.View.SortingView;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.CheckBox;
 
 public class Controller {
 
     private final MainModel model;
     private final MainView view;
     private final SortingView sortingView;
+    private final ChartsView chartsView;
+
+    private BenchmarkResult lastResult;
 
     public Controller(MainModel model, MainView view) {
         this.model = model;
         this.view = view;
         this.sortingView = new SortingView();
+        this.chartsView = new ChartsView();
 
         this.view.setCenter(this.sortingView);
         initializeViewData();
@@ -41,32 +50,113 @@ public class Controller {
 
         Song[] songs = model.getSongs();
         refreshTableRows(songs, -1);
+        actualizarVistaGraficas(null);
         sideBar.getLblEstado().setText("Loaded " + songs.length + " songs from CSV.");
     }
 
     private void bindEvents() {
         SideBar sideBar = view.getSideBar();
+        NavBar navBar = view.getNavBar();
 
         sideBar.getTxtDimension().setOnAction(event -> applyDimensionFilter());
-        sideBar.getBtnIniciarOrdenamiento().setOnAction(event -> applyDimensionFilter());
+        sideBar.getBtnIniciarOrdenamiento().setOnAction(event -> runSortingBenchmarks());
+
+        navBar.getBtnDatosGrafica().selectedProperty().addListener((obs, wasSelected, showCharts) ->
+                switchCenterView(showCharts)
+        );
+    }
+
+    private void switchCenterView(boolean showCharts) {
+        if (showCharts) {
+            actualizarVistaGraficas(lastResult);
+            view.setCenter(chartsView);
+        } else {
+            view.setCenter(sortingView);
+        }
+    }
+
+    private void runSortingBenchmarks() {
+        SideBar sideBar = view.getSideBar();
+
+        Integer limit = parseDimensionLimit(sideBar);
+        if (limit == null) {
+            return;
+        }
+
+        List<String> selectedAlgorithms = getSelectedAlgorithms(sideBar);
+        if (selectedAlgorithms.isEmpty()) {
+            sideBar.getLblEstado().setText("Select at least one sorting algorithm.");
+            return;
+        }
+
+        int columnIndex = sideBar.getComboColumna().getSelectionModel().getSelectedIndex();
+        if (columnIndex < 0) {
+            columnIndex = 0;
+        }
+
+        BenchmarkResult result = model.runBenchmarks(columnIndex, limit, selectedAlgorithms);
+        this.lastResult = result;
+
+        refreshTableRows(result.getSortedSongs(), -1);
+        renderTimingsSummary(sideBar, result);
+        actualizarVistaGraficas(result);
+
+        sideBar.getLblEstado().setText(
+                "Benchmarked " + result.getSampleSize() + " songs by "
+                        + SortingView.formatearTituloColumna(result.getColumnHeader()) + "."
+        );
+    }
+
+    private Integer parseDimensionLimit(SideBar sideBar) {
+        String rawDimension = sideBar.getTxtDimension().getText();
+        if (rawDimension == null || rawDimension.trim().isEmpty()) {
+            return -1;
+        }
+        try {
+            int limit = Integer.parseInt(rawDimension.trim());
+            if (limit <= 0) {
+                sideBar.getLblEstado().setText("Dimension must be greater than 0.");
+                return null;
+            }
+            return limit;
+        } catch (NumberFormatException ex) {
+            sideBar.getLblEstado().setText("Invalid dimension. Enter an integer.");
+            return null;
+        }
+    }
+
+    private List<String> getSelectedAlgorithms(SideBar sideBar) {
+        List<String> selected = new ArrayList<>();
+        for (Map.Entry<String, CheckBox> entry : sideBar.getChecksAlgoritmos().entrySet()) {
+            if (entry.getValue() != null && entry.getValue().isSelected()) {
+                selected.add(entry.getKey());
+            }
+        }
+        return selected;
+    }
+
+    private void renderTimingsSummary(SideBar sideBar, BenchmarkResult result) {
+        Map<String, Long> timings = result.getElapsedNanosByAlgorithm();
+        if (timings.isEmpty()) {
+            sideBar.getLblTiemposResumen().setText("Sin ejecuciones aún.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Long> entry : timings.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append("\n");
+            }
+            sb.append(entry.getKey()).append(": ").append(entry.getValue()).append(" ns");
+        }
+        sideBar.getLblTiemposResumen().setText(sb.toString());
     }
 
     private void applyDimensionFilter() {
         SideBar sideBar = view.getSideBar();
-        String rawDimension = sideBar.getTxtDimension().getText();
-        int limit = -1;
-
-        if (rawDimension != null && !rawDimension.trim().isEmpty()) {
-            try {
-                limit = Integer.parseInt(rawDimension.trim());
-                if (limit <= 0) {
-                    sideBar.getLblEstado().setText("Dimension must be greater than 0.");
-                    return;
-                }
-            } catch (NumberFormatException ex) {
-                sideBar.getLblEstado().setText("Invalid dimension. Enter an integer.");
-                return;
-            }
+        Integer limit = parseDimensionLimit(sideBar);
+        if (limit == null) {
+            return;
         }
 
         Song[] subset = model.getSongsCopy(limit);
@@ -134,6 +224,20 @@ public class Controller {
         return value != null ? String.valueOf(value) : "";
     }
 
+    private void actualizarVistaGraficas(BenchmarkResult result) {
+        if (result == null || result.getElapsedNanosByAlgorithm().isEmpty()) {
+            chartsView.setEncabezadoResumen("Sin mediciones registradas aún.");
+            chartsView.mostrarTiempos(null);
+            return;
+        }
+
+        String columnaFormateada = SortingView.formatearTituloColumna(result.getColumnHeader());
+        chartsView.setEncabezadoResumen(
+                "Columna: " + columnaFormateada + " | Dimensión (N): " + result.getSampleSize()
+        );
+        chartsView.mostrarTiempos(result.getElapsedNanosByAlgorithm());
+    }
+
     public MainModel getModel() {
         return model;
     }
@@ -144,5 +248,9 @@ public class Controller {
 
     public SortingView getSortingView() {
         return sortingView;
+    }
+
+    public ChartsView getChartsView() {
+        return chartsView;
     }
 }
