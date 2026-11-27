@@ -28,18 +28,18 @@ public class Reader {
         }
     }
 
-    public Cancion[] readSongsFromResource(String resourcePath) {
+    public Song[] readSongsFromResource(String resourcePath) {
         InputStream stream = getResourceStream(resourcePath);
         if (stream == null) {
-            return new Cancion[0];
+            return new Song[0];
         }
 
-        List<Cancion> songList = new ArrayList<>();
+        List<Song> songList = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line = br.readLine(); // Skip header row
             if (line == null) {
-                return new Cancion[0];
+                return new Song[0];
             }
 
             StringBuilder recordBuffer = new StringBuilder();
@@ -61,7 +61,7 @@ public class Reader {
             throw new IllegalStateException("Error reading CSV data from: " + resourcePath, e);
         }
 
-        return songList.toArray(new Cancion[0]);
+        return songList.toArray(new Song[0]);
     }
 
     private InputStream getResourceStream(String resourcePath) {
@@ -112,8 +112,8 @@ public class Reader {
         return values;
     }
 
-    private Cancion mapToCancion(List<String> fields) {
-        return new Cancion(
+    private Song mapToCancion(List<String> fields) {
+        return new Song(
                 getField(fields, 0),
                 getField(fields, 1),
                 getField(fields, 2),

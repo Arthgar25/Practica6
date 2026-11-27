@@ -39,32 +39,32 @@
 
 /* Botón de acción principal / toggle */
 .boton-toggle {
-    -fx-background-color: #e6e6e6;
-    -fx-text-fill: #333333;
+    -fx-background-color: #3c3c3c;
+    -fx-text-fill: #e6e6e6;
     -fx-cursor: hand;
     -fx-background-radius: 4px;
     -fx-font-weight: bold;
-    -fx-border-color: #333333;
+    -fx-border-color: #525252;
     -fx-border-radius: 4px;
     -fx-border-width: 1px;
 }
 
 .boton-toggle:hover {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #4a4a4a;
-    -fx-border-color: #4a4a4a;
+    -fx-background-color: #4a4a4a;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #737373;
 }
 
 .boton-toggle:selected {
-    -fx-background-color: #333333;
-    -fx-text-fill: #e6e6e6;
-    -fx-border-color: transparent;
+    -fx-background-color: #e6e6e6;
+    -fx-text-fill: #252526;
+    -fx-border-color: #cccccc;
 }
 
 .boton-toggle:selected:hover {
-    -fx-background-color: #4a4a4a;
-    -fx-text-fill: #ffffff;
-    -fx-border-color: #666666;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1e1e1e;
+    -fx-border-color: #ffffff;
 }
 
 /* Barra lateral (SideBar) */

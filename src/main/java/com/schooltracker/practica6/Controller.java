@@ -1,6 +1,6 @@
 package com.schooltracker.practica6;
 
-import com.schooltracker.practica6.Model.Cancion;
+import com.schooltracker.practica6.Model.Song;
 import com.schooltracker.practica6.Model.MainModel;
 import com.schooltracker.practica6.View.MainView;
 import com.schooltracker.practica6.View.SideBar;
@@ -39,7 +39,7 @@ public class Controller {
             sideBar.getComboColumna().getSelectionModel().selectFirst();
         }
 
-        Cancion[] songs = model.getSongs();
+        Song[] songs = model.getSongs();
         refreshTableRows(songs, -1);
         sideBar.getLblEstado().setText("Loaded " + songs.length + " songs from CSV.");
     }
@@ -69,12 +69,12 @@ public class Controller {
             }
         }
 
-        Cancion[] subset = model.getSongsCopy(limit);
+        Song[] subset = model.getSongsCopy(limit);
         refreshTableRows(subset, limit);
         sideBar.getLblEstado().setText("Showing " + subset.length + " of " + model.getSongCount() + " songs.");
     }
 
-    private void refreshTableRows(Cancion[] songs, int limit) {
+    private void refreshTableRows(Song[] songs, int limit) {
         int count = (songs == null) ? 0 : songs.length;
         if (limit > 0 && limit < count) {
             count = limit;
@@ -87,7 +87,7 @@ public class Controller {
         sortingView.setFilas(rows);
     }
 
-    private ObservableList<String> mapSongToRow(Cancion song) {
+    private ObservableList<String> mapSongToRow(Song song) {
         ObservableList<String> row = FXCollections.observableArrayList();
         if (song == null) {
             return row;

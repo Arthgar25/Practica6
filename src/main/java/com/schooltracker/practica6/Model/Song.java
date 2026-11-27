@@ -1,6 +1,6 @@
 package com.schooltracker.practica6.Model;
 
-public class Cancion {
+public class Song {
 
     private final String songId;
     private final String performer;
@@ -36,7 +36,7 @@ public class Cancion {
     private final String cotRationale;
     private final Double confidenceScore;
 
-    public Cancion(
+    public Song(
             String songId,
             String performer,
             String song,
