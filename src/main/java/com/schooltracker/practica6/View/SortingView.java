@@ -77,30 +77,26 @@ public class SortingView extends VBox {
             return "";
         }
 
-        String sinSpotify = encabezadoCrudo
-                .replaceAll("(?i)\\bspotify\\b_?", "")
-                .replaceAll("(?i)_?\\bspotify\\b", "")
-                .replace('_', ' ')
+        String sinGuiones = encabezadoCrudo.replace('_', ' ').trim();
+        String sinSpotify = sinGuiones
+                .replaceAll("(?i)(?:^|\\s+)spotify(?=\\s+|$)", " ")
                 .trim()
                 .replaceAll("\\s+", " ");
 
-        if (sinSpotify.isEmpty()) {
-            sinSpotify = encabezadoCrudo.replace('_', ' ').trim();
-        }
-
-        String[] palabras = sinSpotify.split(" ");
+        String base = sinSpotify.isEmpty() ? sinGuiones : sinSpotify;
+        String[] palabras = base.split(" ");
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < palabras.length; i++) {
-            String p = palabras[i];
-            if (p.isEmpty()) {
+
+        for (String palabra : palabras) {
+            if (palabra.isEmpty()) {
                 continue;
             }
             if (sb.length() > 0) {
                 sb.append(' ');
             }
-            sb.append(Character.toUpperCase(p.charAt(0)));
-            if (p.length() > 1) {
-                sb.append(p.substring(1).toLowerCase());
+            sb.append(Character.toUpperCase(palabra.charAt(0)));
+            if (palabra.length() > 1) {
+                sb.append(palabra.substring(1).toLowerCase());
             }
         }
 
