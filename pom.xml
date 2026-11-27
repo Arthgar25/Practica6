@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.schooltracker.practica6/com.schooltracker.practica6.HelloApplication
+                            <mainClass>com.schooltracker.practica6/com.schooltracker.practica6.Application
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

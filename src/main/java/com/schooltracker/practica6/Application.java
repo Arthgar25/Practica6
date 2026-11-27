@@ -1,17 +1,16 @@
 package com.schooltracker.practica6;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
+import com.schooltracker.practica6.View.MainView;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        MainView view = new MainView();
+        Scene scene = new Scene(view, 720, 480);
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
