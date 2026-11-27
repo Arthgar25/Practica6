@@ -1,22 +1,39 @@
 package com.schooltracker.practica6.View;
 
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
 public class NavBar extends HBox {
 
+    public enum ViewMode {
+        DATA,
+        CHARTS,
+        BARS
+    }
+
+    @FunctionalInterface
+    public interface OnViewModeChangeListener {
+        void onViewModeChanged(ViewMode mode);
+    }
+
     private static final String TEXT_DATA = "Datos";
     private static final String TEXT_CHARTS = "Graficas";
-    private static final double TOGGLE_WIDTH = 105.0;
-    private static final double TOGGLE_HEIGHT = 30.0;
+    private static final String TEXT_BARS = "Barras";
+    private static final double BUTTON_WIDTH = 105.0;
+    private static final double BUTTON_HEIGHT = 30.0;
 
     private final Label titleLabel;
     private final HBox actionsBox;
-    private final ToggleButton btnDatosGrafica;
+    private final Button btnDatos;
+    private final Button btnGraficas;
+    private final Button btnBarras;
+
+    private ViewMode selectedMode = ViewMode.DATA;
+    private OnViewModeChangeListener onViewModeChangeListener;
 
     public NavBar(String appTitle) {
         this.setAlignment(Pos.CENTER_LEFT);
@@ -30,14 +47,13 @@ public class NavBar extends HBox {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        this.btnDatosGrafica = new ToggleButton(TEXT_DATA);
-        this.btnDatosGrafica.getStyleClass().add("boton-toggle");
-        configureToggleSize();
-        configureToggleText();
+        this.btnDatos = createActionButton(TEXT_DATA, ViewMode.DATA);
+        this.btnGraficas = createActionButton(TEXT_CHARTS, ViewMode.CHARTS);
+        this.btnBarras = createActionButton(TEXT_BARS, ViewMode.BARS);
 
         this.actionsBox = new HBox(10);
         this.actionsBox.setAlignment(Pos.CENTER);
-        this.actionsBox.getChildren().add(btnDatosGrafica);
+        this.actionsBox.getChildren().addAll(btnDatos, btnGraficas, btnBarras);
 
         this.getChildren().addAll(
                 titleLabel,
@@ -46,25 +62,42 @@ public class NavBar extends HBox {
         );
     }
 
-    private void configureToggleSize() {
-        btnDatosGrafica.setMinWidth(TOGGLE_WIDTH);
-        btnDatosGrafica.setPrefWidth(TOGGLE_WIDTH);
-        btnDatosGrafica.setMaxWidth(TOGGLE_WIDTH);
+    private Button createActionButton(String text, ViewMode mode) {
+        Button button = new Button(text);
+        button.getStyleClass().add("boton-toggle");
 
-        btnDatosGrafica.setMinHeight(TOGGLE_HEIGHT);
-        btnDatosGrafica.setPrefHeight(TOGGLE_HEIGHT);
-        btnDatosGrafica.setMaxHeight(TOGGLE_HEIGHT);
+        button.setMinWidth(BUTTON_WIDTH);
+        button.setPrefWidth(BUTTON_WIDTH);
+        button.setMaxWidth(BUTTON_WIDTH);
+
+        button.setMinHeight(BUTTON_HEIGHT);
+        button.setPrefHeight(BUTTON_HEIGHT);
+        button.setMaxHeight(BUTTON_HEIGHT);
+
+        button.setOnAction(event -> {
+            this.selectedMode = mode;
+            if (onViewModeChangeListener != null) {
+                onViewModeChangeListener.onViewModeChanged(mode);
+            }
+        });
+
+        return button;
     }
 
-    private void configureToggleText() {
-        btnDatosGrafica.setText(btnDatosGrafica.isSelected() ? TEXT_CHARTS : TEXT_DATA);
-        btnDatosGrafica.selectedProperty().addListener((obs, wasSelected, isSelected) ->
-                btnDatosGrafica.setText(isSelected ? TEXT_CHARTS : TEXT_DATA)
-        );
+    public void setOnViewModeChangeListener(OnViewModeChangeListener listener) {
+        this.onViewModeChangeListener = listener;
+    }
+
+    public ViewMode getSelectedMode() {
+        return selectedMode;
     }
 
     public boolean isShowingCharts() {
-        return btnDatosGrafica.isSelected();
+        return selectedMode == ViewMode.CHARTS;
+    }
+
+    public boolean isShowingBars() {
+        return selectedMode == ViewMode.BARS;
     }
 
     public Label getTitleLabel() {
@@ -75,7 +108,15 @@ public class NavBar extends HBox {
         return actionsBox;
     }
 
-    public ToggleButton getBtnDatosGrafica() {
-        return btnDatosGrafica;
+    public Button getBtnDatos() {
+        return btnDatos;
+    }
+
+    public Button getBtnGraficas() {
+        return btnGraficas;
+    }
+
+    public Button getBtnBarras() {
+        return btnBarras;
     }
 }

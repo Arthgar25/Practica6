@@ -60,18 +60,22 @@ public class Controller {
         sideBar.getTxtDimension().setOnAction(event -> applyDimensionFilter());
         sideBar.getBtnIniciarOrdenamiento().setOnAction(event -> runSortingBenchmarks());
 
-        navBar.getBtnDatosGrafica().selectedProperty().addListener((obs, wasSelected, showCharts) ->
-                switchCenterView(showCharts)
-        );
+        navBar.getBtnDatos().setOnAction(event -> showDataView());
+        navBar.getBtnGraficas().setOnAction(event -> showChartsView());
+        navBar.getBtnBarras().setOnAction(event -> handleBarsNotImplemented());
     }
 
-    private void switchCenterView(boolean showCharts) {
-        if (showCharts) {
-            actualizarVistaGraficas(lastResult);
-            view.setCenter(chartsView);
-        } else {
-            view.setCenter(sortingView);
-        }
+    private void showDataView() {
+        view.setCenter(sortingView);
+    }
+
+    private void showChartsView() {
+        actualizarVistaGraficas(lastResult);
+        view.setCenter(chartsView);
+    }
+
+    private void handleBarsNotImplemented() {
+        view.getSideBar().getLblEstado().setText("La vista de barras aún no está implementada.");
     }
 
     private void runSortingBenchmarks() {
